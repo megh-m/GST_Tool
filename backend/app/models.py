@@ -1,4 +1,4 @@
-from typing import Dict, List
+from typing import Dict, List, Literal
 from pydantic import BaseModel, Field
 
 
@@ -30,3 +30,8 @@ class AutopilotRequest(BaseModel):
     opening_itc_balance: Dict[str, float] = Field(
         default_factory=lambda: {"igst": 0.0, "cgst": 0.0, "sgst": 0.0}
     )
+
+
+class AssistantChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=800)
+    language: Literal["en", "hi"] = "en"

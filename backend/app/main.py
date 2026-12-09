@@ -1,9 +1,10 @@
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from .assistant import answer_assistant
 from .engine import compute_gstr3b_settlement, reconcile_purchases, validate_sales_invoices
 from .gstin_utils import lookup_gstin_details
-from .models import AutopilotRequest
+from .models import AssistantChatRequest, AutopilotRequest
 from .sample_data import get_demo_payload
 
 load_dotenv()
@@ -61,3 +62,8 @@ def run_autopilot(payload: AutopilotRequest):
         "reconciliation": recon,
         "gstr3b_summary": settlement,
     }
+
+
+@app.post("/api/v1/assistant/chat")
+async def assistant_chat(payload: AssistantChatRequest):
+    return await answer_assistant(payload.question, payload.language)
