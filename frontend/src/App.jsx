@@ -311,7 +311,7 @@ export default function App() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                  Oolka
+                  GST Autopilot
                 </h1>
                 <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 border border-indigo-200">{language === "hi" ? "GST डेस्क" : "Business · GST desk"}</span>
                 <span className="text-xs text-slate-500">{autopilotResult?.return_period || "Loading..."}</span>
